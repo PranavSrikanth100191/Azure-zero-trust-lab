@@ -1,0 +1,8 @@
+# Terraform local cache & state (never commit state to Git!)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!example.tfvars

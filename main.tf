@@ -34,6 +34,7 @@ resource "azurerm_storage_account" "hardened" {
   #checkov:skip=CKV2_AZURE_33:Private Endpoint will be added in Milestone 3 (network.tf)
   #checkov:skip=CKV2_AZURE_38:Blob soft-delete will be enabled alongside Private Endpoint in Milestone 3
   #checkov:skip=CKV_AZURE_33:Queue logging will be enabled alongside Private Endpoint in Milestone 3
+  #checkov:skip=CKV2_AZURE_1:Non-critical lab data uses default Microsoft-Managed Keys (MMK)
 
   name                     = "stsecops${random_string.suffix.result}"
   resource_group_name      = azurerm_resource_group.lab.name

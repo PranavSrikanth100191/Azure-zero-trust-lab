@@ -33,3 +33,16 @@ resource "azurerm_monitor_diagnostic_setting" "activity_log" {
     category = "Policy"
   }
 }
+
+variable "security_contact_email" {
+  type        = string
+  description = "Email for Defender for Cloud security alerts"
+  default     = "security-alerts@example.com"
+}
+
+resource "azurerm_security_center_contact" "default" {
+  name                = "default"
+  email               = var.security_contact_email
+  alert_notifications = true
+  alerts_to_admins    = true
+}

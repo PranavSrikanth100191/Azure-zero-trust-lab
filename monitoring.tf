@@ -34,15 +34,23 @@ resource "azurerm_monitor_diagnostic_setting" "activity_log" {
   }
 }
 
+# 3. Defender for Cloud Security Contact (Free)
 variable "security_contact_email" {
   type        = string
   description = "Email for Defender for Cloud security alerts"
   default     = "security-alerts@example.com"
 }
 
+variable "security_contact_phone" {
+  type        = string
+  description = "Phone number for Defender for Cloud security alerts"
+  default     = "+61-400-000-000"
+}
+
 resource "azurerm_security_center_contact" "default" {
   name                = "default"
   email               = var.security_contact_email
+  phone               = var.security_contact_phone
   alert_notifications = true
   alerts_to_admins    = true
 }
